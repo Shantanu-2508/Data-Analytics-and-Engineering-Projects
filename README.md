@@ -102,6 +102,16 @@ A Streamlit app that turns a public YouTube lecture into structured notes, flash
 
 [Project README](./LectureLab%20Project/README.md)
 
+### PySpark Data Cleaning & Analysis
+A pair of Google Colab notebooks using PySpark to prepare and analyze two datasets.
+
+- **Domestic Flight Delay Records:** Uses Spark aggregations to examine early arrivals, departure times for long-distance flights, long arrival delays, morning airtime, and the maximum arrival delay among flights that left on time or early. [Open the notebook](./PySpark%20Data%20Cleaning%20%26%20Analysis/Domestic%20Flight%20Delay%20Records.ipynb)
+- **Lung Cancer Patient Health and Treatment Records:** Cleans and standardizes patient data, removes duplicate rows, normalizes Yes/No fields, and analyzes treatment duration, survival rates by smoking group, and Stage IV diagnoses by country. [Open the notebook](./PySpark%20Data%20Cleaning%20%26%20Analysis/Lung%20Cancer%20Patient%20Health%20and%20Treatment%20Records.ipynb)
+
+**Tools:** Python, PySpark, Google Colab, CSV
+
+**Data note:** The notebooks expect their CSV datasets in the Colab or Google Drive working folder; the CSV files are not in this repository folder.
+
 ## 📐 Mathematical Foundation
 
 I enjoy the mathematical concepts behind data science and machine learning, including:
