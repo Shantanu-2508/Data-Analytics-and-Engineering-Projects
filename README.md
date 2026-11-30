@@ -1,8 +1,11 @@
+
 # Hi, I'm Shantanu 👋
 
 ### Aspiring Data Scientist | Data Engineering | AI/ML
 
-I'm a student interested in using mathematics, programming, and data to understand real-world problems. This repository brings together projects in analytics, machine learning, data engineering, and application development.
+I'm a student passionate about using mathematics, programming, and data to understand real-world problems. I enjoy going beyond theory by experimenting with data pipelines, analytical workflows, backend systems, and cloud technologies.
+
+I'm particularly interested in Data Science, Quantitative Analysis, AI/ML, and Data Engineering.
 
 ## 🧠 Areas of Interest
 
@@ -13,50 +16,91 @@ I'm a student interested in using mathematics, programming, and data to understa
 - Big Data Processing and Cloud Computing
 - Backend Development and API Integration
 
+## 🛠️ Technical Skills
+
+**Programming & Querying**
+- Python
+- SQL
+- Data Structures and Programming Fundamentals
+
+**Data Analysis & Mathematics**
+- Exploratory Data Analysis (EDA)
+- Pandas and NumPy
+- Probability and Statistics
+- Permutations and Combinations
+- Calculus: Integrals and Derivatives
+
+**Data Engineering**
+- PySpark and ETL Pipelines
+- Cloud-based ETL Workflows
+- Streamlit-based Data Applications
+
+**Backend & Infrastructure**
+- FastAPI
+- Docker
+- Cloud Computing
+
+**Currently Learning**
+- Machine Learning
+- Deep Learning
+- Natural Language Processing (NLP) using Python
+
 ## 📊 Projects
 
-### 1. [CampusSync Backend](./CampusSync_Backend/)
-A FastAPI backend for a campus planner, with accounts, classes, tasks, events, announcements, and administrator CSV imports. Uses SQLite storage and supports a Docker deployment setup.
+### 1. NYC Taxi Records — Exploratory Data Analysis
+Performed exploratory analysis on NYC taxi trip records to investigate patterns, understand the dataset, and extract meaningful insights using Python.
+
+**Focus:** Data analysis, data exploration, and statistical understanding.
+
+### 2. Traffic Collision Analysis — ETL Pipeline
+Worked on a traffic collision analysis project involving an ETL workflow, exploring how data can be processed and prepared for analysis through a structured pipeline.
+
+**Focus:** Data extraction, transformation, processing, and analytical workflows.
+
+**Project files:** [Analysis notebook](./ETL%20Data%20Analysis/ETL_Traffic_Data_Analysis_Shantanu_Dubey.ipynb) · [Report](./ETL%20Data%20Analysis/ETL_Traffic_Data_Analysis_Report_Shantanu_Dubey.pdf)
+
+**Tools:** Python, PySpark, Google Colab, AWS S3
+
+> Project repositories and detailed documentation will be added as I organize and publish my work.
+
+## ➕ Additional Projects Now in This Repository
+
+The following project folders and materials have also been added to this repository.
+
+### CampusSync Backend
+A FastAPI backend for a campus planner, with accounts, classes, tasks, events, announcements, and administrator CSV imports. Uses SQLite and includes a Docker setup.
 
 **Tools:** Python, FastAPI, SQLite, REST APIs, Docker
 
 [Authentication and setup](./CampusSync_Backend/AUTH_SETUP.md) · [CSV import guide](./CampusSync_Backend/CAMPUS_CSV_FORMAT.md)
 
-### 2. [Car Price Regularisation (ML)](./Car%20Price%20Regularisation%20%28ML%29/README.md)
-Explores used-car data and builds price-prediction models. The notebook prepares features, compares baseline linear regression with Ridge and Lasso regularisation, and evaluates prediction errors.
+### Car Price Regularisation (ML)
+Explores used-car data and predicts car prices. The notebook prepares and encodes features, compares baseline linear regression with Ridge and Lasso regularisation, and evaluates prediction errors.
 
 **Tools:** Python, Jupyter Notebook, pandas, scikit-learn, regression
 
-[Open the solution notebook](./Car%20Price%20Regularisation%20%28ML%29/Advanced_regression_Car_Price/RR_Car_Price_Prediction_Shantanu_Dubey.ipynb)
+[Project README](./Car%20Price%20Regularisation%20%28ML%29/README.md) · [Solution notebook](./Car%20Price%20Regularisation%20%28ML%29/Advanced_regression_Car_Price/RR_Car_Price_Prediction_Shantanu_Dubey.ipynb)
 
-### 3. [DataPipe — Daily Sales Data Pipeline](./Datapipeline%20Project/README.md)
-Collects sales records from CSV files and REST APIs, cleans and validates them, prevents duplicate orders, and writes an Excel workbook with sales, rejected rows, summaries, and run history.
+### DataPipe — Daily Sales Data Pipeline
+Collects daily sales from CSV files and REST APIs, cleans and validates records, prevents duplicate orders, and saves sales, rejected rows, summaries, and run history in an Excel workbook.
 
 **Tools:** Python, CSV, REST APIs, Requests, OpenPyXL, Excel
 
-### 4. [California Traffic Collision Analysis](./ETL%20Data%20Analysis/ETL_Traffic_Data_Analysis_Shantanu_Dubey.ipynb)
-Uses California SWITRS collision data to explore crash severity, weather, lighting, locations, and time trends. The notebook uses PySpark for analysis and includes an AWS S3 storage step.
+[Project README](./Datapipeline%20Project/README.md)
 
-**Tools:** Python, PySpark, Google Colab, AWS S3
-
-[View the project report](./ETL%20Data%20Analysis/ETL_Traffic_Data_Analysis_Report_Shantanu_Dubey.pdf)
-
-### 5. [House Price Predictor](./House%20price%20predictor%202/house_price_predictor_interface/house_price_predictor_interface/README.md)
+### House Price Predictor
 A Streamlit interface that estimates a house price from its area in square feet using a linear regression model. The estimate is shown in lakhs of rupees.
 
 **Tools:** Python, Streamlit, scikit-learn, linear regression
 
-### 6. [LectureLab — YouTube Lecture to Study Kit](./LectureLab%20Project/README.md)
+[Project README](./House%20price%20predictor%202/house_price_predictor_interface/house_price_predictor_interface/README.md)
+
+### LectureLab — YouTube Lecture to Study Kit
 A Streamlit app that turns a public YouTube lecture into structured notes, flashcards, and a quiz using Gemini. Python validates and grades quiz answers.
 
 **Tools:** Python, Streamlit, Gemini API, YouTube, JSON
 
-## 🛠️ Tools Across These Projects
-
-- **Programming:** Python, SQL, JavaScript
-- **Analysis and machine learning:** pandas, NumPy, scikit-learn, PySpark, Jupyter Notebook, Google Colab
-- **Data and backend systems:** FastAPI, REST APIs, SQLite, CSV, Excel, OpenPyXL, Docker
-- **Applications and cloud:** Streamlit, Gemini API, AWS S3
+[Project README](./LectureLab%20Project/README.md)
 
 ## 📐 Mathematical Foundation
 
@@ -71,7 +115,11 @@ I aim to strengthen these foundations and apply them to practical analytical and
 
 ## 🌱 My Learning Journey
 
-I'm continuously improving my understanding of programming, data engineering, cloud infrastructure, and AI/ML. I use AI tools as learning and development assistants, and work to understand the underlying logic, data flow, and infrastructure behind each project.
+I'm continuously improving my understanding of programming, data engineering, cloud infrastructure, and AI/ML.
+
+I use AI tools as learning and development assistants for tasks such as code scaffolding, syntax refinement, and exploring complex workflows. My goal is to understand the underlying logic, data flow, and infrastructure rather than simply rely on generated code.
+
+I'm working toward becoming more independent in implementing, debugging, and optimizing technical solutions.
 
 ## 🎯 Career Interests
 
