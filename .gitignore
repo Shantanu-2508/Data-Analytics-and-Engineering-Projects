@@ -1,0 +1,7 @@
+.venv/
+venv/
+__pycache__/
+*.db
+.env
+data/materials/files/deea11847d07cb63.pptx
+

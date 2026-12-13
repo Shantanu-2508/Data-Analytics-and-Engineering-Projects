@@ -1,150 +1,107 @@
+# CampusSync
 
-# Hi, I'm Shantanu 👋
+CampusSync is a FastAPI + SQLite app with a multi-page student frontend for
+tasks, events, announcements, and cohort timetables. It also includes admin-only
+CSV and timetable import tooling.
 
-### Aspiring Data Scientist | Data Engineering | AI/ML
+## Project layout
 
-I'm a student passionate about using mathematics, programming, and data to understand real-world problems. I enjoy going beyond theory by experimenting with data pipelines, analytical workflows, backend systems, and cloud technologies.
+| Path | Purpose |
+|---|---|
+| `main.py` | FastAPI app, authentication, CRUD routes, admin bootstrap |
+| `database.py` | SQLAlchemy models and additive SQLite migrations |
+| `timetable_data.py` | Timetable model, validation, import, and cohort queries |
+| `timetable_api.py` | Authenticated timetable read/import routes |
+| `schedule_changes_api.py` | Cohort-targeted, dated schedule change routes |
+| `parse_timetable.py` | FF957 timetable PDF parser |
+| `scripts/import_timetable.py` | Dry-run-first timetable CLI importer |
+| `campussync_csv.py` | CSV validation and ingestion |
+| `scripts/import_campus_csv.py` | CSV CLI importer |
+| `CampusSync_.html` | Frontend entry, landing page, and sign-in shell |
+| `api.js` | Frontend API bridge and dashboard logic |
+| `app-shell.js` | Multi-page app routes and local study/reminder helpers |
+| `app-shell.css` | Responsive CampusSync app styling |
+| `tests/` | `unittest` suite for the timetable parser and importer |
+| `timetables/` | Source timetable PDFs |
+| `tasks/` | Feature plan and task checklist |
 
-I'm particularly interested in Data Science, Quantitative Analysis, AI/ML, and Data Engineering.
+## Run locally
 
-## 🧠 Areas of Interest
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirement.txt
 
-- Data Science and Exploratory Data Analysis (EDA)
-- Probability, Statistics, and Quantitative Analysis
-- Data Engineering and ETL Pipelines
-- Machine Learning and Artificial Intelligence
-- Big Data Processing and Cloud Computing
-- Backend Development and API Integration
+$env:CAMPUSSYNC_TOKEN_SECRET = "replace-with-a-random-32-byte-secret"
+# Optional first administrator:
+$env:CAMPUSSYNC_ADMIN_EMAIL = "admin@vit.edu"
+$env:CAMPUSSYNC_ADMIN_PASSWORD = "at-least-12-characters"
 
-## 🛠️ Technical Skills
+python -m uvicorn main:app --reload
+```
 
-**Programming & Querying**
-- Python
-- SQL
-- Data Structures and Programming Fundamentals
+Open <http://127.0.0.1:8000/>. The sign-in dialog opens on the first visit;
+after signing in, CampusSync remembers the account on that device until logout
+or the 30-day token expires. Registration accepts `Student` and `Faculty / CR`
+accounts. See [AUTH_SETUP.md](AUTH_SETUP.md) for deployment, security, and Docker
+details.
 
-**Data Analysis & Mathematics**
-- Exploratory Data Analysis (EDA)
-- Pandas and NumPy
-- Probability and Statistics
-- Permutations and Combinations
-- Calculus: Integrals and Derivatives
+## Timetable data
 
-**Data Engineering**
-- PySpark and ETL Pipelines
-- Cloud-based ETL Workflows
-- Streamlit-based Data Applications
+The repository currently includes the `CSDS-C` timetable source. Start the API
+once to create the `timetable_entries` table, then import with the CLI or the
+admin upload route:
 
-**Backend & Infrastructure**
-- FastAPI
-- Docker
-- Cloud Computing
+```powershell
+# Validate without writing
+python scripts/import_timetable.py timetables/CSDS-C.pdf
 
-**Currently Learning**
-- Machine Learning
-- Deep Learning
-- Natural Language Processing (NLP) using Python
+# Commit
+python scripts/import_timetable.py timetables/CSDS-C.pdf --apply
+```
 
-## 📊 Projects
+Students choose their cohort in the dashboard and see today's classes, the
+current/next lecture, or the full week. See [TIMETABLE.md](TIMETABLE.md) for the
+parser contract, API parameters, source provenance, and replace/upsert
+semantics.
 
-### 1. NYC Taxi Records — Exploratory Data Analysis
-Performed exploratory analysis on NYC taxi trip records to investigate patterns, understand the dataset, and extract meaningful insights using Python.
+## Tests
 
-**Focus:** Data analysis, data exploration, and statistical understanding.
+```powershell
+python -m unittest discover -s tests -v
+```
 
-### 2. Traffic Collision Analysis — ETL Pipeline
-Worked on a traffic collision analysis project involving an ETL workflow, exploring how data can be processed and prepared for analysis through a structured pipeline.
+The suite parses the bundled PDF, checks resolved subjects/faculty/rooms and
+lab batches, verifies idempotent and replace imports, checks in-place updates,
+and rejects invalid records.
 
-**Focus:** Data extraction, transformation, processing, and analytical workflows.
+## Status and next work
 
-**Project files:** [Analysis notebook](./ETL%20Data%20Analysis/ETL_Traffic_Data_Analysis_Shantanu_Dubey.ipynb) · [Report](./ETL%20Data%20Analysis/ETL_Traffic_Data_Analysis_Report_Shantanu_Dubey.pdf)
+The app includes separate Today, Timetable, Tasks, Campus Events, Community,
+Study Planner, Study Materials, and Preferences pages. The Study Materials
+catalog starts with the FY B.Tech. 2026-27 syllabus pilot; nine language and
+induction entries are structure-only because the supplied PDF has no detailed
+pages for them. See STUDY_MATERIALS.md for its import steps and API contract.
+Bro Connect compares imported cohort schedules and can print the shared times.
+Teacher search uses imported timetable entries. The study planner saves
+per-account blocks locally and can suggest a free time around imported classes.
+Class reminders default to five minutes before class and can show an in-app
+alarm with sound while the CampusSync tab is in the foreground. Browser
+notifications are optional; background push is not configured.
 
-**Tools:** Python, PySpark, Google Colab, AWS S3
+Dated schedule changes have a separate database model, an admin publishing
+flow, and a cohort-filtered panel on the Timetable page. See
+[SCHEDULE_CHANGES.md](SCHEDULE_CHANGES.md) for the publisher workflow and API.
+No schedule change has been seeded; an admin should publish a verified source
+notice before the feature can be checked against real data.
 
-> Project repositories and detailed documentation will be added as I organize and publish my work.
+Admins can now review a timetable PDF preview before importing it. The preview
+is short-lived, tied to that exact file, and the import is recorded in an
+Admin-only history. See [TIMETABLE.md](TIMETABLE.md) for the two-step API and
+replacement behavior.
 
-## ➕ Additional Projects Now in This Repository
-
-The following project folders and materials have also been added to this repository.
-
-### CampusSync Backend
-A FastAPI backend for a campus planner, with accounts, classes, tasks, events, announcements, and administrator CSV imports. Uses SQLite and includes a Docker setup.
-
-**Tools:** Python, FastAPI, SQLite, REST APIs, Docker
-
-[Authentication and setup](./CampusSync_Backend/AUTH_SETUP.md) · [CSV import guide](./CampusSync_Backend/CAMPUS_CSV_FORMAT.md)
-
-### Car Price Regularisation (ML)
-Explores used-car data and predicts car prices. The notebook prepares and encodes features, compares baseline linear regression with Ridge and Lasso regularisation, and evaluates prediction errors.
-
-**Tools:** Python, Jupyter Notebook, pandas, scikit-learn, regression
-
-[Project README](./Car%20Price%20Regularisation%20%28ML%29/README.md) · [Solution notebook](./Car%20Price%20Regularisation%20%28ML%29/Advanced_regression_Car_Price/RR_Car_Price_Prediction_Shantanu_Dubey.ipynb)
-
-### DataPipe — Daily Sales Data Pipeline
-Collects daily sales from CSV files and REST APIs, cleans and validates records, prevents duplicate orders, and saves sales, rejected rows, summaries, and run history in an Excel workbook.
-
-**Tools:** Python, CSV, REST APIs, Requests, OpenPyXL, Excel
-
-[Project README](./Datapipeline%20Project/README.md)
-
-### House Price Predictor
-A Streamlit interface that estimates a house price from its area in square feet using a linear regression model. The estimate is shown in lakhs of rupees.
-
-**Tools:** Python, Streamlit, scikit-learn, linear regression
-
-[Project README](./House%20price%20predictor%202/house_price_predictor_interface/house_price_predictor_interface/README.md)
-
-### LectureLab — YouTube Lecture to Study Kit
-A Streamlit app that turns a public YouTube lecture into structured notes, flashcards, and a quiz using Gemini. Python validates and grades quiz answers.
-
-**Tools:** Python, Streamlit, Gemini API, YouTube, JSON
-
-[Project README](./LectureLab%20Project/README.md)
-
-### PySpark Data Cleaning & Analysis
-A pair of Google Colab notebooks using PySpark to prepare and analyze two datasets.
-
-- **Domestic Flight Delay Records:** Uses Spark aggregations to examine early arrivals, departure times for long-distance flights, long arrival delays, morning airtime, and the maximum arrival delay among flights that left on time or early. [Open the notebook](./PySpark%20Data%20Cleaning%20%26%20Analysis/Domestic%20Flight%20Delay%20Records.ipynb)
-- **Lung Cancer Patient Health and Treatment Records:** Cleans and standardizes patient data, removes duplicate rows, normalizes Yes/No fields, and analyzes treatment duration, survival rates by smoking group, and Stage IV diagnoses by country. [Open the notebook](./PySpark%20Data%20Cleaning%20%26%20Analysis/Lung%20Cancer%20Patient%20Health%20and%20Treatment%20Records.ipynb)
-
-**Tools:** Python, PySpark, Google Colab, CSV
-
-**Data note:** The notebooks expect their CSV datasets in the Colab or Google Drive working folder; the CSV files are not in this repository folder.
-
-## 📐 Mathematical Foundation
-
-I enjoy the mathematical concepts behind data science and machine learning, including:
-
-- Probability and Statistical Analysis
-- Permutations and Combinations
-- Integrals and Derivatives
-- Mathematical Problem-Solving
-
-I aim to strengthen these foundations and apply them to practical analytical and machine learning problems.
-
-## 🌱 My Learning Journey
-
-I'm continuously improving my understanding of programming, data engineering, cloud infrastructure, and AI/ML.
-
-I use AI tools as learning and development assistants for tasks such as code scaffolding, syntax refinement, and exploring complex workflows. My goal is to understand the underlying logic, data flow, and infrastructure rather than simply rely on generated code.
-
-I'm working toward becoming more independent in implementing, debugging, and optimizing technical solutions.
-
-## 🎯 Career Interests
-
-- Data Science
-- Quantitative Analysis
-- Data Engineering
-- Artificial Intelligence and Machine Learning
-- Cloud Computing
-
-## 🤝 Connect With Me
-
-- **GitHub:** [Shantanu-2508](https://github.com/Shantanu-2508)
-- **LinkedIn:** Coming soon
-- **Portfolio:** Coming soon
-
----
-
-*Learning continuously, analysing thoughtfully, and building through practice.*
+The room finder, forum, and exam-seat pages explain which verified feeds or
+backend support are still needed. See [tasks/todo.md](tasks/todo.md) for the
+feature-by-feature status and [AUTH_SETUP.md](AUTH_SETUP.md) for local launch
+requirements. Open the app through `http://127.0.0.1:8000/`; opening the HTML
+file directly from disk does not support API sign-in.
