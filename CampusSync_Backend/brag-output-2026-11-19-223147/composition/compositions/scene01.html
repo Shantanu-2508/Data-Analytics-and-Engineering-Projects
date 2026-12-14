@@ -1,0 +1,33 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 74% 52%,#183638 0%,#0D191B 58%);color:var(--brand-ink);font-family:var(--body)}
+    .brand{position:absolute;left:136px;top:88px;display:flex;align-items:center;gap:13px;font:700 30px var(--display);letter-spacing:-.02em}
+    .brand-dot{width:15px;height:15px;border-radius:50%;background:#FF9A5B}
+    .eyebrow{position:absolute;left:138px;top:258px;color:var(--brand-lime);font-size:28px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+    .headline{position:absolute;left:132px;top:320px;width:780px;font:800 76px/1.02 var(--display);letter-spacing:-.045em;margin:0}
+    .headline em{font-style:normal;color:#FF9A5B}
+    .tool-field{position:absolute;left:1000px;top:210px;width:770px;height:650px}
+    .tool{position:absolute;min-width:320px;padding:23px 28px;border:1px solid #395355;border-radius:20px;background:#1B3032;box-shadow:0 18px 45px rgba(0,0,0,.24);color:#EAF4F1;font-size:29px;font-weight:700}
+    #tool-1{left:35px;top:12px;rotate:-4deg} #tool-2{right:12px;top:80px;rotate:3deg}
+    #tool-3{left:0;top:190px;rotate:2deg} #tool-4{right:0;top:300px;rotate:-3deg}
+    #tool-5{left:92px;top:420px;rotate:3deg}
+    .tool small{display:block;margin-top:6px;color:#A9BFBC;font-size:18px;font-weight:500}
+  </style>
+  <div id="root" data-composition-id="scene01" data-width="1920" data-height="1080">
+    <div id="s1-brand" class="brand"><i class="brand-dot"></i>CampusSync</div>
+    <div id="s1-eyebrow" class="eyebrow">Your college week</div>
+    <h1 id="s1-headline" class="headline">Your college life<br>lives in <em>five places.</em></h1>
+    <div class="tool-field">
+      <div id="tool-1" class="tool">Google Classroom<small data-layout-ignore>Coursework</small></div>
+      <div id="tool-2" class="tool">Microsoft Teams<small data-layout-ignore>Class groups</small></div>
+      <div id="tool-3" class="tool">WhatsApp groups<small data-layout-ignore>Notices get buried</small></div>
+      <div id="tool-4" class="tool">College ERP<small data-layout-ignore>Not task-oriented</small></div>
+      <div id="tool-5" class="tool">Trello / Notion<small data-layout-ignore>Campus events?</small></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({paused:true});
+    ["#tool-1","#tool-2","#tool-3","#tool-4","#tool-5"].forEach((selector,i)=>tl.fromTo(selector,{opacity:0,y:24,scale:.96},{opacity:1,y:0,scale:1,duration:.42,ease:"power4.out"},.35+i*.19));
+    window.__timelines=window.__timelines||{}; window.__timelines["scene01"]=tl;
+  </script>
+</template>

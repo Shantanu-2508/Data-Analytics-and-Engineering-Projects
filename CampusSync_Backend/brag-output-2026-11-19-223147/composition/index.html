@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[
+  {"id":"color-ground","type":"color","label":"Background","default":"#0D191B"},
+  {"id":"color-ink","type":"color","label":"Text","default":"#EAF4F1"},
+  {"id":"color-accent","type":"color","label":"Teal","default":"#117A76"},
+  {"id":"color-highlight","type":"color","label":"Coral","default":"#F27BA2"},
+  {"id":"color-lime","type":"color","label":"Lime","default":"#C5E47A"},
+  {"id":"font-display","type":"string","label":"Display font","default":"Outfit"},
+  {"id":"font-body","type":"string","label":"Body font","default":"Inter"}
+]'>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusSync — launch ad</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --brand-ground: var(--color-ground, #0D191B);
+      --brand-ink: var(--color-ink, #EAF4F1);
+      --brand-muted: #A9BFBC;
+      --brand-teal: var(--color-accent, #117A76);
+      --brand-coral: var(--color-highlight, #F27BA2);
+      --brand-lime: var(--color-lime, #C5E47A);
+      --brand-line: #30484A;
+      --brand-card: #1B3032;
+      --display: var(--font-display, Outfit), Arial, sans-serif;
+      --body: var(--font-body, Inter), Arial, sans-serif;
+      background: var(--brand-ground);
+    }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--brand-ground); }
+    body { color: var(--brand-ink); font-family: var(--body); }
+    #root { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: var(--brand-ground); }
+    .scene-host { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .scene-host[hidden] { display: none; }
+    audio { display: none; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="campussync-ad" data-start="0" data-duration="20" data-width="1920" data-height="1080">
+    <div id="scene01" class="scene-host" data-composition-id="scene01" data-composition-src="compositions/scene01.html" data-start="0" data-duration="3.2" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+    <div id="scene02" class="scene-host" data-composition-id="scene02" data-composition-src="compositions/scene02.html" data-start="3.2" data-duration="3.6" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+    <div id="scene03" class="scene-host" data-composition-id="scene03" data-composition-src="compositions/scene03.html" data-start="6.8" data-duration="4.4" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+    <div id="scene04" class="scene-host" data-composition-id="scene04" data-composition-src="compositions/scene04.html" data-start="11.2" data-duration="4.4" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+    <div id="scene05" class="scene-host" data-composition-id="scene05" data-composition-src="compositions/scene05.html" data-start="15.6" data-duration="4.4" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+    <audio id="bg-music" class="clip" data-start="0" data-duration="20" data-track-index="10" data-volume="0.18" data-fade-in="0.7" data-fade-out="1.2" src="assets/music/happy-beats-business-moves-vol-12-by-ende-dot-app.mp3"></audio>
+    <audio id="task-add-click" class="clip" data-start="8.74" data-duration="0.10" data-track-index="11" data-volume="0.38" src="assets/sfx/interface/click_001.ogg"></audio>
+    <audio id="task-complete-soft" class="clip" data-start="13.11" data-duration="0.11" data-track-index="11" data-volume="0.34" src="assets/sfx/interface/drop_001.ogg"></audio>
+    <audio id="brand-finish" class="clip" data-start="17.47" data-duration="0.21" data-track-index="11" data-volume="0.3" src="assets/sfx/impact/impactGlass_light_002.ogg"></audio>
+  </div>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines["campussync-ad"] = gsap.timeline({ paused: true });
+  </script>
+</body>
+</html>

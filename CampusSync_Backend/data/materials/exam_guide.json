@@ -1,0 +1,89 @@
+{
+  "source_note": "This checklist is summarized from the supplied offline ESE written-exam notice. Confirm that it applies to your exam and follow the latest notice from your institute.",
+  "schedule_resource_id": "93950c3461ec1d40",
+  "instructions_resource_id": "ff0b78fb08036290",
+  "schedule": [
+    {
+      "course_name": "Linear Algebra",
+      "course_code": "ES26101",
+      "date": "2026-11-18",
+      "start_time": "11:00",
+      "end_time": "13:00",
+      "module": 1,
+      "status": "Past"
+    },
+    {
+      "course_name": "Calculus",
+      "course_code": "ES26201",
+      "date": "2026-11-18",
+      "start_time": "15:00",
+      "end_time": "17:00",
+      "module": 2,
+      "status": "Past"
+    },
+    {
+      "course_name": "Basics of Engineering",
+      "course_code": "ES26105",
+      "date": "2026-11-19",
+      "start_time": "11:00",
+      "end_time": "13:00",
+      "module": 1,
+      "status": "Past"
+    },
+    {
+      "course_name": "Engineering Robotics",
+      "course_code": "ES26205",
+      "date": "2026-11-19",
+      "start_time": "15:00",
+      "end_time": "17:00",
+      "module": 2,
+      "status": "Past"
+    },
+    {
+      "course_name": "Programming for Engineers",
+      "course_code": "ES26104",
+      "date": "2026-11-23",
+      "start_time": "11:00",
+      "end_time": "13:00",
+      "module": 1,
+      "status": "Past"
+    },
+    {
+      "course_name": "Programming for Engineers",
+      "course_code": "ES26104",
+      "date": "2026-11-23",
+      "start_time": "15:00",
+      "end_time": "17:00",
+      "module": 2,
+      "status": "Past"
+    }
+  ],
+  "checklist": [
+    {
+      "group": "Before you enter",
+      "items": [
+        "Reach the exam hall 30 minutes before the start time.",
+        "Check the seating arrangement for your room, bench and bench side; go directly to the hall.",
+        "Carry your institute ID card. If unavailable, take a government-authorized photo ID.",
+        "Switch off your phone and keep it, along with other electronics, in your bag outside the hall."
+      ]
+    },
+    {
+      "group": "At your desk",
+      "items": [
+        "Fill in all requested details on the answer sheet, including PRN, year, class, subject code and subject name.",
+        "Write your PRN on the question paper only; use one answer-sheet page for rough work.",
+        "Sign the attendance sheet and Junior Supervisor report; obtain invigilator signatures on answer sheets and supplements."
+      ]
+    },
+    {
+      "group": "During and after the exam",
+      "items": [
+        "Entry is not allowed after the first 30 minutes; students may not leave during the first 30 minutes or final 10 minutes.",
+        "Do not carry or use unauthorized notes, books, calculators, phones, smart devices, audio devices or other material; do not communicate without permission or record exam material.",
+        "In the final 10 minutes, tie supplements and record their total on the main sheet.",
+        "Hand your answer sheet to the invigilator before leaving the hall."
+      ]
+    }
+  ]
+}

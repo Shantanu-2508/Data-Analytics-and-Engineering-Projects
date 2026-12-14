@@ -1,0 +1,62 @@
+{
+  "posted_by": "CyberCell VIT",
+  "title": "CyberCell VIT Recruitments 2026 are live",
+  "message": "Initiate Handshake. Establish Connection. Join the Mesh.\n\nPassionate about cybersecurity, creativity or management? CyberCell VIT is looking for you.",
+  "category": "Club recruitment",
+  "organizer": "CyberCell VIT",
+  "audience": null,
+  "source_channel": "WhatsApp",
+  "source_reference": "CyberCell VIT recruitment message",
+  "source_published_at": "2026-12-12",
+  "event_label": "Tech recruitment CTF",
+  "event_start_at": "2026-12-19T20:00:00+05:30",
+  "event_end_at": "2026-12-20T20:00:00+05:30",
+  "event_mode": "Online",
+  "registration_url": "https://forms.gle/PKaxtbNIVK959jTn6",
+  "contact_info": "Queries: 9096799980 / 9699411822",
+  "details": [
+    {
+      "heading": "Why join us?",
+      "intro": null,
+      "bullets": [
+        "Gain hands-on cybersecurity experience.",
+        "Work on exciting projects, CTFs and events.",
+        "Develop technical, creative and leadership skills.",
+        "Connect with like-minded individuals and grow together."
+      ]
+    },
+    {
+      "heading": "Tech recruitment",
+      "intro": "Join the Tech Team through a 24-hour Jeopardy-style recruitment CTF that tests problem-solving and cybersecurity skills.",
+      "bullets": [
+        "Web exploitation",
+        "Cryptography",
+        "Digital forensics",
+        "Reverse engineering",
+        "Binary exploitation",
+        "OSINT",
+        "Miscellaneous"
+      ]
+    },
+    {
+      "heading": "Non-Tech recruitment",
+      "intro": "Explore opportunities in design, marketing, sponsorship, management and more. Selection is through a recruitment form and interview.",
+      "bullets": [
+        "Sponsorship",
+        "Social media and design",
+        "Public relations",
+        "Documentation",
+        "Publicity",
+        "Logistics",
+        "Website",
+        "Marketing",
+        "Multimedia"
+      ]
+    },
+    {
+      "heading": "For Non-Tech applicants",
+      "intro": "The recruitment CTF is not required for Non-Tech applicants.",
+      "bullets": []
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "item_type": "Lost",
+    "item_name": "Lenovo wireless mouse with USB receiver",
+    "category": "Electronics",
+    "description": "Black Lenovo wireless mouse. The small USB receiver was shown with the mouse in the report.",
+    "location": "D Building, second floor",
+    "item_date": null,
+    "time_note": "Wednesday, between 4 and 5 pm",
+    "contact_instructions": "Reply to the original WhatsApp sender to arrange return.",
+    "source_channel": "WhatsApp",
+    "source_reference": "pilot-missing-lenovo-mouse",
+    "image_filename": "lenovo-mouse.png",
+    "reported_by": "Original WhatsApp sender"
+  },
+  {
+    "item_type": "Lost",
+    "item_name": "LOQ 170W laptop charger",
+    "category": "Electronics",
+    "description": "LOQ 170W charger with its power adapter and cables.",
+    "location": "Room 1213-D",
+    "item_date": null,
+    "time_note": null,
+    "contact_instructions": "Reply to the original WhatsApp sender to arrange return.",
+    "source_channel": "WhatsApp",
+    "source_reference": "pilot-missing-loq-170w-charger",
+    "image_filename": "loq-170w-charger.png",
+    "reported_by": "Original WhatsApp sender"
+  }
+]

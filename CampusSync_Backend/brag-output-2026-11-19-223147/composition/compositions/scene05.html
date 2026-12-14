@@ -1,0 +1,22 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 46%,#173536 0%,#0D191B 63%);color:var(--brand-ink);font-family:var(--body)}
+    .lockup{text-align:center;width:1400px}
+    .brand{display:flex;justify-content:center;align-items:center;gap:18px;font:800 41px var(--display);letter-spacing:-.03em}
+    .dot{width:20px;height:20px;border-radius:50%;background:#FF9A5B}
+    h1{margin:56px 0 0;font:800 108px/1.02 var(--display);letter-spacing:-.055em}
+    .tagline{margin-top:25px;color:#A9BFBC;font-size:28px;letter-spacing:.01em}
+    .rule{width:120px;height:4px;margin:33px auto 0;border-radius:9px;background:#117A76}
+  </style>
+  <div id="root" data-composition-id="scene05" data-width="1920" data-height="1080">
+    <div id="s5-lockup" class="lockup"><div id="s5-brand" class="brand"><i class="dot"></i>CampusSync</div><h1 id="s5-title">Stop missing deadlines.</h1><div id="s5-tagline" class="tagline">Your whole college week in one app.</div><div id="s5-rule" class="rule"></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({paused:true});
+    tl.fromTo("#s5-brand",{opacity:0,y:14},{opacity:1,y:0,duration:.42,ease:"power4.out"},.1);
+    tl.fromTo("#s5-title",{opacity:0,filter:"blur(7px)",scale:.985},{opacity:1,filter:"blur(0px)",scale:1,duration:.56,ease:"power4.out"},.35);
+    tl.fromTo("#s5-tagline",{opacity:0,y:10},{opacity:1,y:0,duration:.4,ease:"power4.out"},.75);
+    tl.fromTo("#s5-rule",{scaleX:.2,opacity:0},{scaleX:1,opacity:1,duration:.36,ease:"power2.out"},1.18);
+    window.__timelines=window.__timelines||{}; window.__timelines["scene05"]=tl;
+  </script>
+</template>

@@ -1,0 +1,38 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 78% 42%,#173536 0%,#0D191B 58%);color:var(--brand-ink);font-family:var(--body)}
+    .side-copy{position:absolute;left:142px;top:292px;width:540px}
+    .eyebrow{color:var(--brand-lime);font-size:28px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+    h2{margin:24px 0 0;font:800 72px/1.02 var(--display);letter-spacing:-.045em}
+    .support{margin-top:24px;color:#A9BFBC;font-size:28px;line-height:1.4}
+    .dash{position:absolute;left:770px;top:140px;width:1000px;height:790px;padding:36px;border:1px solid #395355;border-radius:34px;background:#1B3032;box-shadow:0 40px 100px rgba(0,0,0,.32)}
+    .dash-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+    .day{font:700 34px var(--display)}.done{color:#A9BFBC;font-size:28px}
+    .meter{height:12px;margin:14px 0 22px;border-radius:99px;background:#30484A;overflow:hidden}.meter i{display:block;width:20%;height:100%;background:#C5E47A;border-radius:99px}
+    .clash{padding:14px 20px;border-radius:16px;background:#F27BA2;color:#241B24;font-size:28px;font-weight:700;margin-bottom:12px}
+    .row{display:flex;align-items:center;gap:18px;padding:15px 20px;margin-top:9px;border:1px solid #30484A;border-left:6px solid #117A76;border-radius:15px;background:#102123;font-size:28px}
+    .check{display:grid;place-items:center;width:25px;height:25px;border:2px solid #8CA6A3;border-radius:7px;color:#102123;font-size:17px}
+    .row small{display:block;margin-top:5px;color:#A9BFBC;font-size:28px}
+    .row.done-row{border-left-color:#C5E47A;opacity:.82}.row.done-row .check{background:#C5E47A;border-color:#C5E47A}
+  </style>
+  <div id="root" data-composition-id="scene02" data-width="1920" data-height="1080">
+    <div id="s2-copy" class="side-copy"><div class="eyebrow">One dashboard</div><h2>Classes, deadlines, events and tasks together.</h2><div class="support">Your college week, in one view.</div></div>
+    <div id="s2-dash" class="dash">
+      <div class="dash-head"><div><div class="day">Today, Thursday</div><div class="done">1 of 5 done</div></div><div class="brand" style="font:700 28px var(--display)"><i style="display:inline-block;width:12px;height:12px;margin-right:9px;border-radius:50%;background:#FF9A5B"></i>CampusSync</div></div>
+      <div class="meter"><i id="s2-meter"></i></div>
+      <div id="s2-clash" class="clash">⚠ Clash at 5 PM: DS quiz and Coding Club</div>
+      <div class="row done-row"><span class="check">✓</span><div><b>Maths lecture</b><small>9:00 AM · Room 204</small></div></div>
+      <div class="row"><span class="check"></span><div><b>Physics lab report</b><small>Due 11:59 PM · High priority</small></div></div>
+      <div class="row"><span class="check"></span><div><b>Coding Club meetup</b><small>5:00 PM · Auditorium</small></div></div>
+      <div class="row"><span class="check"></span><div><b>DS quiz</b><small>5:00 PM · Class rep post</small></div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({paused:true});
+    tl.fromTo("#s2-copy",{opacity:0,x:-24},{opacity:1,x:0,duration:.48,ease:"power4.out"},.08);
+    tl.fromTo("#s2-dash",{opacity:0,x:30,scale:.985},{opacity:1,x:0,scale:1,duration:.55,ease:"power4.out"},.12);
+    tl.fromTo("#s2-clash",{opacity:0,y:12},{opacity:1,y:0,duration:.34,ease:"power4.out"},.58);
+    tl.to("#s2-meter",{width:"48%",duration:.55,ease:"power2.out"},.42);
+    window.__timelines=window.__timelines||{}; window.__timelines["scene02"]=tl;
+  </script>
+</template>

@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 70% 52%,#173536 0%,#0D191B 60%);color:var(--brand-ink);font-family:var(--body)}
+    .topline{position:absolute;left:142px;top:100px;color:#C5E47A;font-size:28px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+    h2{position:absolute;left:138px;top:170px;width:600px;margin:0;font:800 70px/1.02 var(--display);letter-spacing:-.045em}
+    .hint{position:absolute;left:142px;top:364px;width:450px;color:#A9BFBC;font-size:28px;line-height:1.45}
+    .card{position:absolute;left:720px;top:155px;width:930px;padding:42px;border:1px solid #395355;border-radius:30px;background:#1B3032;box-shadow:0 40px 100px rgba(0,0,0,.3)}
+    .card h3{margin:0 0 20px;font:700 33px var(--display)}
+    .field{margin-top:16px}.label{display:block;margin-bottom:8px;color:#A9BFBC;font-size:28px;font-weight:700}
+    .input{height:68px;padding:19px 20px;border:1px solid #395355;border-radius:13px;background:#102123;font-size:28px}
+    .input.muted{color:#EAF4F1}
+    .typed-task{color:#EAF4F1;opacity:0}
+    .button{display:flex;align-items:center;justify-content:center;height:70px;margin-top:25px;border-radius:999px;background:#117A76;color:white;font-size:28px;font-weight:700}
+    .cursor{position:absolute;left:806px;top:494px;width:0;height:0;border-left:0 solid transparent}
+    .task-result{position:absolute;left:720px;top:760px;width:930px;padding:19px 23px;border:1px solid #395355;border-left:6px solid #117A76;border-radius:15px;background:#102123;font-size:28px;opacity:0}
+    .task-result small{display:block;margin-top:5px;color:#A9BFBC;font-size:28px}
+  </style>
+  <div id="root" data-composition-id="scene03" data-width="1920" data-height="1080">
+    <div id="s3-topline" class="topline">My tasks</div>
+    <h2 id="s3-title">Add a task.<br>Keep moving.</h2>
+    <div id="s3-hint" class="hint">A deadline and a priority, right beside the rest of your week.</div>
+    <div id="s3-card" class="card">
+      <h3>My tasks</h3>
+      <div class="field"><span class="label">Task</span><div id="s3-task-input" class="input typed-task">Finish physics lab report</div></div>
+      <div class="field"><span class="label">Deadline</span><div class="input muted">24 Nov 2026</div></div>
+      <div class="button">Add task</div>
+    </div>
+    <div id="s3-result" class="task-result"><b>○ Finish physics lab report</b></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({paused:true});
+    tl.fromTo("#s3-topline",{opacity:0,y:12},{opacity:1,y:0,duration:.34,ease:"power4.out"},.05);
+    tl.fromTo("#s3-title",{opacity:0,y:20},{opacity:1,y:0,duration:.42,ease:"power4.out"},.12);
+    tl.fromTo("#s3-hint",{opacity:0,y:12},{opacity:1,y:0,duration:.38,ease:"power4.out"},.32);
+    tl.fromTo("#s3-card",{opacity:0,x:26,scale:.99},{opacity:1,x:0,scale:1,duration:.48,ease:"power4.out"},.12);
+    tl.fromTo("#s3-task-input",{opacity:0},{opacity:1,duration:.28,ease:"power2.out"},.92);
+    tl.fromTo("#s3-result",{opacity:0,y:15},{opacity:1,y:0,duration:.36,ease:"power4.out"},2.1);
+    window.__timelines=window.__timelines||{}; window.__timelines["scene03"]=tl;
+  </script>
+</template>

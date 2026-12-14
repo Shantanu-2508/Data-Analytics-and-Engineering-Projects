@@ -1,0 +1,10 @@
+{
+  "archive": "Study Materials-20261213T114151Z-1-001.zip",
+  "imported_resources": 51,
+  "skipped": [
+    {
+      "source_path": "Study Materials/Program for engineering/Unit 1/Untitled spreadsheet.xlsx",
+      "reason": "The source worksheet is blank and contains no material to read."
+    }
+  ]
+}
